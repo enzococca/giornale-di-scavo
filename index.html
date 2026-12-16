@@ -97,7 +97,7 @@ con nessuno, perché non riceviamo nulla.</p>
 <p>Queste pagine e la guida sono un sito statico ospitato da <strong>GitHub Pages</strong>
 (GitHub, Inc., USA). Il sito <strong>non usa cookie</strong>, né propri né di terze parti, non
 ha statistiche, pubblicità o strumenti di tracciamento e non carica risorse da altri siti: per
-questo non serve alcun banner di consenso. Come ogni server web, GitHub registra l'indirizzo IP,
+questo non serve alcun banner di consenso. L'unica cosa che le pagine ricordano è la chiusura della barra informativa in fondo: la chiave <code>avviso-privacy</code> nella memoria locale del browser, solo sul tuo dispositivo, mai trasmessa e cancellabile dalle impostazioni del browser. Come ogni server web, GitHub registra l'indirizzo IP,
 il browser e la pagina richiesta per consegnare le pagine e per la sicurezza del servizio,
 secondo la propria
 <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">informativa</a>
@@ -200,7 +200,7 @@ we receive nothing.</p>
 <p>These pages and the guide are a static site hosted by <strong>GitHub Pages</strong>
 (GitHub, Inc., USA). The site <strong>sets no cookies</strong>, first- or third-party, has no
 analytics, advertising or tracking tools and loads nothing from other sites, so no consent banner
-is needed. Like any web server, GitHub logs the IP address, browser and requested page to deliver
+is needed. The only thing the pages remember is that you closed the notice bar at the bottom: the <code>avviso-privacy</code> key in the browser's local storage, on your device only, never sent anywhere, and removable in your browser settings. Like any web server, GitHub logs the IP address, browser and requested page to deliver
 the pages and keep the service secure, under its own
 <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>
 (transfer to the USA under the EU-U.S. Data Privacy Framework; legal basis: legitimate interest,
@@ -227,5 +227,34 @@ date.</p>
 <h2>Contact</h2>
 <p>Questions about this policy: <a href="mailto:enzo.ccc@gmail.com">enzo.ccc@gmail.com</a></p>
 
+<!-- avviso-privacy -->
+<div id="avviso-privacy" role="region" aria-label="Informativa privacy" lang="it" hidden>
+  <p>Questo sito non usa cookie né strumenti di tracciamento. <a href="#sito">Informativa privacy</a></p>
+  <button type="button" aria-label="Chiudi l'avviso">OK</button>
+</div>
+<style>
+#avviso-privacy{position:fixed;left:0;right:0;bottom:16px;margin:0 auto;z-index:9999;display:flex;align-items:center;gap:14px;
+  width:fit-content;max-width:calc(100% - 24px);padding:10px 10px 10px 18px;border-radius:12px;
+  background:#16242e;color:#e6eef1;box-shadow:0 8px 30px -8px rgba(0,0,0,.45);
+  font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+#avviso-privacy[hidden]{display:none}
+#avviso-privacy p{margin:0;flex:1 1 auto;min-width:0}
+#avviso-privacy a{color:#7fd6c9;text-underline-offset:3px}
+#avviso-privacy button{flex:none;font:600 14px/1 inherit;font-family:inherit;padding:9px 16px;border:0;border-radius:8px;background:#4fc4b4;color:#0e171d;cursor:pointer}
+#avviso-privacy button:focus-visible,#avviso-privacy a:focus-visible{outline:2px solid #7fd6c9;outline-offset:2px}
+@media (prefers-color-scheme:dark){#avviso-privacy{background:#e6eef1;color:#16242e}#avviso-privacy a{color:#0f7d7a}#avviso-privacy button{background:#0f7d7a;color:#fff}}
+@media print{#avviso-privacy{display:none}}
+</style>
+<script>
+(function(){
+  var b=document.getElementById("avviso-privacy"),k="avviso-privacy";
+  try{if(localStorage.getItem(k))return;}catch(e){}
+  b.hidden=false;
+  b.querySelector("button").addEventListener("click",function(){
+    b.hidden=true;try{localStorage.setItem(k,"1");}catch(e){}
+  });
+})();
+</script>
+<!-- /avviso-privacy -->
 </body>
 </html>
