@@ -451,6 +451,17 @@ receives already-corrected NMEA from the receiver — and building the bridge is
 documented separately, in its own README: this stays a guide to the app, not a
 firmware manual.</p>
 
+<h2 id="ricevitori">Compatible receivers</h2>
+<p>What matters is how the receiver sends its position, more than the brand.</p>
+<ul>
+<li><strong>iPhone, iPad and Android, over Wi‑Fi:</strong> receivers that publish NMEA sentences on a TCP port, such as Emlid Reach (RS2, RS2+, RS3, M2) with “position output” set as a TCP server.</li>
+<li><strong>iPhone, iPad and Android, over Bluetooth Low Energy:</strong> receivers with the “Nordic UART” service, common on open receivers (for example some SparkFun RTK or ArduSimple units): check model by model.</li>
+<li><strong>iPhone and iPad only, MFi receivers:</strong> Bad Elf, Emlid Reach RX and similar pass the position to iOS, and the app reads it as the internal GPS (without the fix/float status).</li>
+<li><strong>Android only, classic Bluetooth:</strong> almost every receiver that sends NMEA on its own, such as the Polaris Alpha+. Here the app also forwards NTRIP corrections.</li>
+<li><strong>Leica (GS series) and GeoMax (Zenith):</strong> they work with their own software (Captivate, X‑PAD) and send NMEA only if the NMEA output is enabled there. On iPhone and iPad they don't work over Bluetooth; on Android only with the NMEA output on, and it isn't guaranteed.</li>
+</ul>
+<p class="nota">If the app says “channel open but no data”, the link is up but the receiver sends no NMEA: enable the NMEA output on the receiver. The Diagnostics screen shows where the connection stopped.</p>
+
 <h2>Backup and exchange</h2>
 <ol class="passi">
 <li>From the site menu tap <kbd>Export site (.zip)</kbd>: everything is inside

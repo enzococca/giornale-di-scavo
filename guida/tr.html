@@ -443,6 +443,17 @@ alıcıdan zaten düzeltilmiş NMEA gelir — köprünün kurulumu ise ayrıca k
 README dosyasında belgelenmiştir: burası uygulamanın kılavuzu olarak kalır, bir
 aygıt yazılımı el kitabı değil.</p>
 
+<h2 id="ricevitori">Uyumlu alıcılar</h2>
+<p>Önemli olan marka değil, alıcının konumu nasıl gönderdiğidir.</p>
+<ul>
+<li><strong>iPhone, iPad ve Android, Wi‑Fi üzerinden:</strong> NMEA cümlelerini bir TCP portunda yayınlayan alıcılar; örneğin “konum çıkışı” TCP sunucusu olarak ayarlanmış Emlid Reach (RS2, RS2+, RS3, M2).</li>
+<li><strong>iPhone, iPad ve Android, Bluetooth Low Energy üzerinden:</strong> “Nordic UART” hizmeti olan alıcılar; açık alıcılarda yaygındır (örneğin bazı SparkFun RTK veya ArduSimple): model model kontrol edilmelidir.</li>
+<li><strong>Yalnızca iPhone ve iPad, MFi alıcılar:</strong> Bad Elf, Emlid Reach RX ve benzerleri konumu iOS'a aktarır; uygulama bunu dahili GPS gibi okur (fix/float durumu olmadan).</li>
+<li><strong>Yalnızca Android, klasik Bluetooth:</strong> kendiliğinden NMEA gönderen hemen hemen tüm alıcılar; örneğin Polaris Alpha+. Burada uygulama NTRIP düzeltmelerini de iletir.</li>
+<li><strong>Leica (GS serisi) ve GeoMax (Zenith):</strong> kendi yazılımlarıyla (Captivate, X‑PAD) çalışır ve yalnızca orada NMEA çıkışı etkinleştirilmişse NMEA gönderir. iPhone ve iPad'de Bluetooth ile çalışmaz; Android'de yalnızca NMEA çıkışı açıkken ve garantisiz çalışır.</li>
+</ul>
+<p class="nota">Uygulama “kanal açık ama veri yok” diyorsa bağlantı kurulmuştur ama alıcı NMEA göndermiyordur: alıcıda NMEA çıkışını etkinleştirin. Tanılama ekranı bağlantının nerede durduğunu gösterir.</p>
+
 <h2>Yedekleme ve veri alışverişi</h2>
 <ol class="passi">
 <li>Kazı alanı menüsünden <kbd>Kazı alanını dışa aktar (.zip)</kbd>'a dokun:

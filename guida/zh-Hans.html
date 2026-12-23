@@ -366,6 +366,17 @@ Mountpoint、用户名和密码（会保存在设备的钥匙串中）。应用�
 ——桥接部分的组装另有文档，写在它自己的 README 里：这里是应用的使用指南，不
 是固件手册。</p>
 
+<h2 id="ricevitori">兼容的接收机</h2>
+<p>关键在于接收机如何发送位置，而不是品牌。</p>
+<ul>
+<li><strong>iPhone、iPad 和 Android，通过 Wi‑Fi：</strong>在 TCP 端口上发布 NMEA 语句的接收机，例如把“位置输出”设为 TCP 服务器的 Emlid Reach（RS2、RS2+、RS3、M2）。</li>
+<li><strong>iPhone、iPad 和 Android，通过低功耗蓝牙：</strong>带有“Nordic UART”服务的接收机，常见于开源接收机（例如部分 SparkFun RTK 或 ArduSimple）：需逐个型号确认。</li>
+<li><strong>仅 iPhone 和 iPad，MFi 接收机：</strong>Bad Elf、Emlid Reach RX 等会把位置交给 iOS，应用将其当作内置 GPS 读取（没有固定解/浮点解状态）。</li>
+<li><strong>仅 Android，经典蓝牙：</strong>几乎所有会自行发送 NMEA 的接收机，例如 Polaris Alpha+。此时应用还会转发 NTRIP 改正数据。</li>
+<li><strong>Leica（GS 系列）和 GeoMax（Zenith）：</strong>它们配合自家软件（Captivate、X‑PAD）工作，只有在其中开启 NMEA 输出后才会发送 NMEA。在 iPhone 和 iPad 上无法通过蓝牙使用；在 Android 上需开启 NMEA 输出，且不保证可用。</li>
+</ul>
+<p class="nota">如果应用显示“通道已打开但没有数据”，说明连接已建立，但接收机没有发送 NMEA：请在接收机上开启 NMEA 输出。“诊断”界面会显示连接停在哪一步。</p>
+
 <h2>备份与交换</h2>
 <ol class="passi">
 <li>在遗址菜单中点击 <kbd>导出遗址（.zip）</kbd>：里面包含了一切——日志、测

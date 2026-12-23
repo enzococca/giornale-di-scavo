@@ -465,6 +465,17 @@ nie zmienia — odbiera od odbiornika już poprawiony NMEA — a montaż mostka 
 opisany osobno, we własnym pliku README: to pozostaje przewodnikiem po
 aplikacji, a nie podręcznikiem oprogramowania układowego.</p>
 
+<h2 id="ricevitori">Zgodne odbiorniki</h2>
+<p>Liczy się sposób, w jaki odbiornik wysyła pozycję, a nie marka.</p>
+<ul>
+<li><strong>iPhone, iPad i Android, przez Wi‑Fi:</strong> odbiorniki publikujące zdania NMEA na porcie TCP, np. Emlid Reach (RS2, RS2+, RS3, M2) z „wyjściem pozycji” ustawionym jako serwer TCP.</li>
+<li><strong>iPhone, iPad i Android, przez Bluetooth Low Energy:</strong> odbiorniki z usługą „Nordic UART”, typową dla otwartych odbiorników (np. niektóre SparkFun RTK lub ArduSimple): trzeba sprawdzić każdy model.</li>
+<li><strong>Tylko iPhone i iPad, odbiorniki MFi:</strong> Bad Elf, Emlid Reach RX i podobne przekazują pozycję do iOS, a aplikacja odczytuje ją jak wewnętrzny GPS (bez stanu fix/float).</li>
+<li><strong>Tylko Android, klasyczny Bluetooth:</strong> prawie wszystkie odbiorniki, które same wysyłają NMEA, np. Polaris Alpha+. Tutaj aplikacja przekazuje też poprawki NTRIP.</li>
+<li><strong>Leica (seria GS) i GeoMax (Zenith):</strong> działają z własnym oprogramowaniem (Captivate, X‑PAD) i wysyłają NMEA tylko wtedy, gdy wyjście NMEA jest tam włączone. Na iPhonie i iPadzie nie działają przez Bluetooth; na Androidzie tylko z włączonym wyjściem NMEA i bez gwarancji.</li>
+</ul>
+<p class="nota">Jeśli aplikacja pokazuje „kanał otwarty, ale brak danych”, połączenie jest, ale odbiornik nie wysyła NMEA: włącz wyjście NMEA w odbiorniku. Ekran Diagnostyka pokazuje, gdzie zatrzymało się połączenie.</p>
+
 <h2>Kopia zapasowa i wymiana</h2>
 <ol class="passi">
 <li>Z menu stanowiska dotknąć <kbd>Eksportuj stanowisko (.zip)</kbd>: w środku

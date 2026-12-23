@@ -412,6 +412,17 @@ DFRobotのRTKキット）。アプリから見れば何も変わりません—�
 す。ここはアプリのガイドであって、ファームウェアのマニュアルではありませ
 ん。</p>
 
+<h2 id="ricevitori">対応している受信機</h2>
+<p>大事なのはメーカーではなく、受信機が位置をどう送るかです。</p>
+<ul>
+<li><strong>iPhone・iPad・Android、Wi‑Fi 経由：</strong>TCP ポートで NMEA センテンスを配信する受信機。たとえば「位置出力」を TCP サーバーに設定した Emlid Reach（RS2、RS2+、RS3、M2）。</li>
+<li><strong>iPhone・iPad・Android、Bluetooth Low Energy 経由：</strong>「Nordic UART」サービスを持つ受信機。オープンな受信機（一部の SparkFun RTK や ArduSimple など）に多く見られます。機種ごとに確認してください。</li>
+<li><strong>iPhone・iPad のみ、MFi 受信機：</strong>Bad Elf、Emlid Reach RX などは位置を iOS に渡し、アプリは内蔵 GPS として読み取ります（Fix/Float の状態はありません）。</li>
+<li><strong>Android のみ、クラシック Bluetooth：</strong>自分から NMEA を送るほぼすべての受信機。たとえば Polaris Alpha+。この場合、アプリは NTRIP 補正も転送します。</li>
+<li><strong>Leica（GS シリーズ）と GeoMax（Zenith）：</strong>専用ソフトウェア（Captivate、X‑PAD）で動作し、そこで NMEA 出力を有効にした場合のみ NMEA を送ります。iPhone と iPad では Bluetooth で使えません。Android では NMEA 出力を有効にした場合のみで、動作は保証されません。</li>
+</ul>
+<p class="nota">「チャンネルは開いたがデータなし」と表示された場合、接続はできていますが受信機が NMEA を送っていません。受信機の NMEA 出力を有効にしてください。「診断」画面で、接続がどこで止まったかを確認できます。</p>
+
 <h2>バックアップと交換</h2>
 <ol class="passi">
 <li>遺跡メニューから<kbd>遺跡をエクスポート（.zip）</kbd>をタップします。中に

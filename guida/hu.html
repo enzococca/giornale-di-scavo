@@ -475,6 +475,17 @@ számára semmi sem változik — a vevőtől már korrigált NMEA-t kap —, a 
 összeállítása pedig külön, a saját README-jében van dokumentálva: ez továbbra
 is az alkalmazás útmutatója marad, nem firmware-kézikönyv.</p>
 
+<h2 id="ricevitori">Kompatibilis vevők</h2>
+<p>Nem a márka számít, hanem az, hogyan küldi a vevő a pozíciót.</p>
+<ul>
+<li><strong>iPhone, iPad és Android, Wi‑Fi-n:</strong> olyan vevők, amelyek NMEA-mondatokat küldenek egy TCP-porton, például az Emlid Reach (RS2, RS2+, RS3, M2), ha a „pozíciókimenet” TCP-szerverként van beállítva.</li>
+<li><strong>iPhone, iPad és Android, Bluetooth Low Energy-n:</strong> a „Nordic UART” szolgáltatással rendelkező vevők, ami a nyílt vevőknél gyakori (például egyes SparkFun RTK vagy ArduSimple): modellenként ellenőrizendő.</li>
+<li><strong>Csak iPhone és iPad, MFi-vevők:</strong> a Bad Elf, az Emlid Reach RX és hasonlók átadják a pozíciót az iOS-nek, az app pedig belső GPS-ként olvassa (fix/float állapot nélkül).</li>
+<li><strong>Csak Android, klasszikus Bluetooth:</strong> szinte minden vevő, amely magától küld NMEA-t, például a Polaris Alpha+. Itt az app az NTRIP-korrekciókat is továbbítja.</li>
+<li><strong>Leica (GS sorozat) és GeoMax (Zenith):</strong> a saját szoftverükkel (Captivate, X‑PAD) működnek, és csak akkor küldenek NMEA-t, ha ott be van kapcsolva az NMEA-kimenet. iPhone-on és iPaden Bluetooth-on nem működnek; Androidon csak bekapcsolt NMEA-kimenettel, garancia nélkül.</li>
+</ul>
+<p class="nota">Ha az app azt írja: „a csatorna nyitva, de nincs adat”, a kapcsolat létrejött, de a vevő nem küld NMEA-t: kapcsold be az NMEA-kimenetet a vevőn. A Diagnosztika képernyő megmutatja, hol akadt el a kapcsolat.</p>
+
 <h2>Biztonsági mentés és csere</h2>
 <ol class="passi">
 <li>A lelőhely menüjéből érintse meg a <kbd>Lelőhely exportálása (.zip)</kbd>

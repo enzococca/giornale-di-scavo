@@ -466,6 +466,17 @@ schimbă nimic — primește de la receptor un NMEA deja corectat — iar montar
 punții este documentată separat, în README-ul ei: acesta rămâne un ghid al
 aplicației, nu un manual de firmware.</p>
 
+<h2 id="ricevitori">Receptoare compatibile</h2>
+<p>Contează cum trimite receptorul poziția, mai mult decât marca.</p>
+<ul>
+<li><strong>iPhone, iPad și Android, prin Wi‑Fi:</strong> receptoare care publică frazele NMEA pe un port TCP, ca Emlid Reach (RS2, RS2+, RS3, M2) cu „ieșirea poziției” setată ca server TCP.</li>
+<li><strong>iPhone, iPad și Android, prin Bluetooth Low Energy:</strong> receptoare cu serviciul „Nordic UART”, obișnuit la receptoarele deschise (de exemplu unele SparkFun RTK sau ArduSimple): de verificat model cu model.</li>
+<li><strong>Doar iPhone și iPad, receptoare MFi:</strong> Bad Elf, Emlid Reach RX și altele similare transmit poziția către iOS, iar aplicația o citește ca GPS intern (fără starea fix/float).</li>
+<li><strong>Doar Android, Bluetooth clasic:</strong> aproape toate receptoarele care trimit singure NMEA, ca Polaris Alpha+. Aici aplicația transmite și corecțiile NTRIP.</li>
+<li><strong>Leica (seria GS) și GeoMax (Zenith):</strong> lucrează cu propriul software (Captivate, X‑PAD) și trimit NMEA doar dacă ieșirea NMEA este activată de acolo. Pe iPhone și iPad nu funcționează prin Bluetooth; pe Android doar cu ieșirea NMEA activă, fără garanție.</li>
+</ul>
+<p class="nota">Dacă aplicația spune „canal deschis, dar fără date”, legătura există, dar receptorul nu trimite NMEA: activează ieșirea NMEA pe receptor. Ecranul Diagnostic arată unde s-a oprit conexiunea.</p>
+
 <h2>Copie de siguranță și schimb</h2>
 <ol class="passi">
 <li>Din meniul sitului atingeți <kbd>Exportați situl (.zip)</kbd>: înăuntru

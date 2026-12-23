@@ -442,6 +442,17 @@ SIM (kit RTK DFRobot con ponte ESP32). All'app non cambia niente — riceve dal
 ricevitore un NMEA già corretto — e il montaggio del ponte è documentato a parte,
 nel suo README: questa resta una guida all'app, non un manuale di firmware.</p>
 
+<h2 id="ricevitori">Ricevitori compatibili</h2>
+<p>Conta come il ricevitore manda la posizione, più che la marca.</p>
+<ul>
+<li><strong>iPhone, iPad e Android, via Wi‑Fi:</strong> ricevitori che pubblicano le frasi NMEA su una porta TCP, come gli Emlid Reach (RS2, RS2+, RS3, M2) con la «trasmissione della posizione» impostata come server TCP.</li>
+<li><strong>iPhone, iPad e Android, via Bluetooth Low Energy:</strong> ricevitori con il servizio «Nordic UART», tipico dei ricevitori aperti (per esempio alcuni SparkFun RTK o ArduSimple): va verificato modello per modello.</li>
+<li><strong>Solo iPhone e iPad, ricevitori MFi:</strong> Bad Elf, Emlid Reach RX e simili passano la posizione a iOS e l'app la legge come GPS interno (senza lo stato fix/float).</li>
+<li><strong>Solo Android, Bluetooth classico:</strong> quasi tutti i ricevitori che mandano NMEA da soli, come il Polaris Alpha+. Qui l'app inoltra anche le correzioni NTRIP.</li>
+<li><strong>Leica (serie GS) e GeoMax (Zenith):</strong> lavorano con il loro software (Captivate, X‑PAD) e mandano NMEA solo se l'uscita NMEA è attivata da lì. Su iPhone e iPad via Bluetooth non funzionano; su Android solo con l'uscita NMEA attiva, e non è garantito.</li>
+</ul>
+<p class="nota">Se l'app dice «canale aperto ma nessun dato», il collegamento c'è ma il ricevitore non manda NMEA: attiva l'uscita NMEA sul ricevitore. La schermata Diagnostica mostra dove si è fermato il collegamento.</p>
+
 <h2>Backup e scambio</h2>
 <ol class="passi">
 <li>Dal menu del sito tocca <kbd>Esporta sito (.zip)</kbd>: dentro c'è tutto —

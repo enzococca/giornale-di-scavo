@@ -398,6 +398,17 @@ DFRobot مع جسر ESP32). ولا يتغير شيء بالنسبة إلى ال�
 المستقبل جملة NMEA مصحَّحة سلفًا — أما تركيب الجسر فموثَّق على حدة في ملف
 README الخاص به: فهذا دليل للتطبيق، لا دليل للبرامج الثابتة.</p>
 
+<h2 id="ricevitori">أجهزة الاستقبال المتوافقة</h2>
+<p>المهم هو طريقة إرسال جهاز الاستقبال للموقع، أكثر من العلامة التجارية.</p>
+<ul>
+<li><strong>iPhone وiPad وAndroid عبر Wi‑Fi:</strong> أجهزة تنشر جمل NMEA على منفذ TCP، مثل Emlid Reach (RS2 وRS2+ وRS3 وM2) مع ضبط «إخراج الموقع» كخادم TCP.</li>
+<li><strong>iPhone وiPad وAndroid عبر Bluetooth Low Energy:</strong> أجهزة بخدمة «Nordic UART»، الشائعة في الأجهزة المفتوحة (مثل بعض SparkFun RTK أو ArduSimple): يجب التحقق من كل طراز.</li>
+<li><strong>iPhone وiPad فقط، أجهزة MFi:</strong> Bad Elf وEmlid Reach RX وما يشبهها تمرّر الموقع إلى iOS، ويقرؤه التطبيق كأنه GPS الداخلي (من دون حالة fix/float).</li>
+<li><strong>Android فقط، البلوتوث الكلاسيكي:</strong> تقريباً كل الأجهزة التي ترسل NMEA من تلقاء نفسها، مثل Polaris Alpha+. وهنا يمرّر التطبيق أيضاً تصحيحات NTRIP.</li>
+<li><strong>Leica (سلسلة GS) وGeoMax (Zenith):</strong> تعمل ببرامجها الخاصة (Captivate وX‑PAD) ولا ترسل NMEA إلا إذا فُعِّل إخراج NMEA منها. على iPhone وiPad لا تعمل عبر البلوتوث؛ وعلى Android فقط مع تفعيل إخراج NMEA، ومن دون ضمان.</li>
+</ul>
+<p class="nota">إذا ظهر «القناة مفتوحة ولكن لا توجد بيانات»، فالاتصال قائم لكن جهاز الاستقبال لا يرسل NMEA: فعّل إخراج NMEA على الجهاز. تُظهر شاشة التشخيص أين توقّف الاتصال.</p>
+
 <h2>النسخ الاحتياطي والتبادل</h2>
 <ol class="passi">
 <li>من قائمة الموقع المس <kbd>تصدير الموقع ‎(.zip)</kbd>: كل شيء بالداخل —

@@ -478,6 +478,17 @@ ne change — elle reçoit du récepteur un NMEA déjà corrigé — et le monta
 pont est documenté à part, dans son propre README : ceci reste un guide de
 l'application, pas un manuel de firmware.</p>
 
+<h2 id="ricevitori">Récepteurs compatibles</h2>
+<p>Ce qui compte, c'est la façon dont le récepteur envoie sa position, plus que la marque.</p>
+<ul>
+<li><strong>iPhone, iPad et Android, en Wi‑Fi :</strong> récepteurs qui publient les trames NMEA sur un port TCP, comme les Emlid Reach (RS2, RS2+, RS3, M2) avec la « sortie de position » réglée en serveur TCP.</li>
+<li><strong>iPhone, iPad et Android, en Bluetooth Low Energy :</strong> récepteurs avec le service « Nordic UART », fréquent sur les récepteurs ouverts (par exemple certains SparkFun RTK ou ArduSimple) : à vérifier modèle par modèle.</li>
+<li><strong>iPhone et iPad uniquement, récepteurs MFi :</strong> Bad Elf, Emlid Reach RX et similaires transmettent la position à iOS, et l'app la lit comme le GPS interne (sans l'état fix/float).</li>
+<li><strong>Android uniquement, Bluetooth classique :</strong> presque tous les récepteurs qui envoient le NMEA d'eux-mêmes, comme le Polaris Alpha+. Ici l'app transmet aussi les corrections NTRIP.</li>
+<li><strong>Leica (série GS) et GeoMax (Zenith) :</strong> ils fonctionnent avec leur propre logiciel (Captivate, X‑PAD) et n'envoient le NMEA que si la sortie NMEA y est activée. Sur iPhone et iPad, ils ne fonctionnent pas en Bluetooth ; sur Android, seulement avec la sortie NMEA active, sans garantie.</li>
+</ul>
+<p class="nota">Si l'app affiche « canal ouvert mais aucune donnée », la liaison existe mais le récepteur n'envoie pas de NMEA : activez la sortie NMEA sur le récepteur. L'écran Diagnostic montre où la connexion s'est arrêtée.</p>
+
 <h2>Sauvegarde et échange</h2>
 <ol class="passi">
 <li>Depuis le menu du site, touchez <kbd>Exporter le site (.zip)</kbd> : tout

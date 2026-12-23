@@ -459,6 +459,17 @@ nada — recibe del receptor un NMEA ya corregido — y el montaje del puente es
 documentado aparte, en su propio README: esta sigue siendo una guía de la app,
 no un manual de firmware.</p>
 
+<h2 id="ricevitori">Receptores compatibles</h2>
+<p>Importa cómo envía el receptor la posición, más que la marca.</p>
+<ul>
+<li><strong>iPhone, iPad y Android, por Wi‑Fi:</strong> receptores que publican frases NMEA en un puerto TCP, como los Emlid Reach (RS2, RS2+, RS3, M2) con la «salida de posición» configurada como servidor TCP.</li>
+<li><strong>iPhone, iPad y Android, por Bluetooth Low Energy:</strong> receptores con el servicio «Nordic UART», habitual en receptores abiertos (por ejemplo algunos SparkFun RTK o ArduSimple): hay que comprobarlo modelo a modelo.</li>
+<li><strong>Solo iPhone y iPad, receptores MFi:</strong> Bad Elf, Emlid Reach RX y similares pasan la posición a iOS y la app la lee como GPS interno (sin el estado fix/float).</li>
+<li><strong>Solo Android, Bluetooth clásico:</strong> casi todos los receptores que envían NMEA por sí solos, como el Polaris Alpha+. Aquí la app también reenvía las correcciones NTRIP.</li>
+<li><strong>Leica (serie GS) y GeoMax (Zenith):</strong> trabajan con su propio software (Captivate, X‑PAD) y solo envían NMEA si la salida NMEA está activada desde ahí. En iPhone y iPad no funcionan por Bluetooth; en Android solo con la salida NMEA activa, y sin garantía.</li>
+</ul>
+<p class="nota">Si la app dice «canal abierto pero sin datos», la conexión existe pero el receptor no envía NMEA: activa la salida NMEA en el receptor. La pantalla Diagnóstico muestra dónde se detuvo la conexión.</p>
+
 <h2>Copia de seguridad e intercambio</h2>
 <ol class="passi">
 <li>En el menú del yacimiento toca <kbd>Exportar yacimiento (.zip)</kbd>:
